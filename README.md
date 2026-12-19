@@ -1,8 +1,8 @@
 ### COMAP-SCUDEM-2026: Group Dynamics in Foraging
 
-**SCUDEM XI 2026 — Problem B | Team 26103**  
-**Author:** Yashwinder Rajput (Truman State University, Kirksville, MO)  
-**Coach:** Dr. David Garth (Truman State University, Kirksville, MO)  
+**SCUDEM XI 2026 — Problem B | Team 26103**
+**Author:** Yashwinder Rajput (Truman State University, Kirksville, MO)
+**Coach:** Dr. David Garth (Truman State University, Kirksville, MO)
 **Designation:** **Outstanding Winner** (top-most tier)
 
 ### Overview
@@ -12,8 +12,7 @@ SCUDEM is a mathematical modeling challenge for teams of up to three students. E
 
 Let $F(t)$ represent unharvested food remaining (kg) and $H(t)$ represent cumulative food harvested (kg), with constant replenishment rate $r$ (kg/hour) and half-saturation constant $K$ (kg):
 
-$$\frac{dH}{dt} = h_{\max}\epsilon\frac{F(t)}{K + F(t)}$$ 
-$$\qquad \frac{dF}{dt} = (r - h_{\max}\)\epsilon\\frac{F(t)}{K + F(t)}$$
+$$\frac{dH}{dt} = h_{\max}\epsilon\frac{F(t)}{K + F(t)}, \qquad \frac{dF}{dt} = r - h_{\max}\epsilon\frac{F(t)}{K + F(t)}$$
 
 The dimensionless communication and efficiency terms are defined as follows:
 
@@ -23,8 +22,7 @@ The dimensionless communication and efficiency terms are defined as follows:
 
 Setting $A = h_{\max}\epsilon$, the system yields three long-term regimes depending on whether $A > r$ (approaches stable equilibrium $F^* = \frac{rK}{A - r}$), $A = r$, or $A < r$. For $A > r$, the exact analytical solution is expressed via the Lambert $W$ function:
 
-$$F(t) = F^{\ast} + (K + F^{\ast}) W_0\\left(u_0 e^{u_0 - \frac{A - r}{K + F^{\ast}}t}\right), 
-\qquad u_0 = \frac{F_0 - F^{\ast}}{K + F^{\ast}}$$
+$$F(t) = F^{\ast} + (K + F^{\ast}) W_0\left(u_0 e^{u_0 - \frac{A - r}{K + F^{\ast}}t}\right), \qquad u_0 = \frac{F_0 - F^{\ast}}{K + F^{\ast}}$$
 
 ---
 
@@ -42,12 +40,26 @@ Numerical solutions via `scipy.integrate.solve_ivp` are cross-checked against th
 
 ### Repository Contents
 
-- `SCUDEM 26103 (1).pdf` — Presentation slides detailing assumptions, derivations, sensitivity analysis, limitations, and references.
-- `spider_monkey_foraging.py` — Python script implementing both the numerical ODE solver (`solve_ivp`) and the analytical Lambert $W$ verification, plus plotting routines.
-- `01_time_dynamics_and_ode.png` — Trajectories of $H(t)$ and $F(t)$, ODE derivatives, and the phase line for $dF/dt$.
-- `02_accuracy_detail_sensitivity.png` — Heatmaps and threshold analysis for accuracy ($\alpha$) versus message detail ($\beta$).
-- `03_distance_range_sensitivity.png` — Distance ($d$) and maximum communication range ($D_0$) versus accuracy.
-- `04_replenishment_sensitivity.png` — Sensitivity to food replenishment rate ($r$).
+- **`Award and Judge's Comments/`** — Official competition results (`2026_SCUDEM_Problem_B_Results.pdf`), submission paper (`26103.pdf`), and judge's feedback (`26103_SCUDEM_XI_2026_Feedback.pdf`).
+- **`Model and Results/`** — Python simulation script (`spider_monkey_foraging.py`), numerical output summaries (`numerical_summary.txt`, `parameter_sensitivity.csv`, `scenarios.csv`), and generated figures.
+- **`figures/`** — Visualization charts for time dynamics, parameter sensitivity, and equilibrium analysis:
+  - `figures/01_time_dynamics_and_ode.png` — Trajectories of $H(t)$ and $F(t)$, ODE derivatives, and the phase line for $dF/dt$.
+  - `figures/02_accuracy_and_detail_heatmaps.png` — Heatmaps and threshold analysis for accuracy ($\alpha$) versus message detail ($\beta$).
+  - `figures/03_distance_range_accuracy.png` — Distance ($d$) and maximum communication range ($D_0$) versus accuracy.
+  - `figures/04_replenishment_sensitivity.png` — Sensitivity to food replenishment rate ($r$).
+- **`Slide Presentation/`** — Presentation slides detailing assumptions, derivations, sensitivity analysis, limitations, and references.
+
+---
+
+## Figures
+
+![Time Dynamics and ODE](figures/01_time_dynamics_and_ode.png)
+
+![Accuracy and Detail Heatmaps](figures/02_accuracy_and_detail_heatmaps.png)
+
+![Distance, Range, and Accuracy](figures/03_distance_range_accuracy.png)
+
+![Replenishment Sensitivity](figures/04_replenishment_sensitivity.png)
 
 ---
 
@@ -56,4 +68,5 @@ Numerical solutions via `scipy.integrate.solve_ivp` are cross-checked against th
 Ensure Python is installed with `numpy`, `scipy`, and `matplotlib`, then execute:
 
 ```bash
-python spider_monkey_foraging.py
+python "Model and Results/spider_monkey_foraging.py"
+```
