@@ -1,7 +1,7 @@
 # COMAP-SCUDEM-2027
 SCUDEM is a mathematical modeling challenge for teams of up to three students. Each team selects one of three problems and develops a solution using differential or difference equation models. I participated in the contest to form a differential equation to model group dynamics in 'foraging' food, specifically for Spider Monkeys. However, the underlying theme can be used to model group dynamics of other nature beyond spider monkeys or finding food. My solution was designated as Outstanding, highest rank among 71 total solutions for problem B in 2026. 
 
-## COMAP-SCUDEM-2026: Group Dynamics in Foraging
+### COMAP-SCUDEM-2026: Group Dynamics in Foraging
 
 **SCUDEM XI 2026 — Problem B | Team 26103**  
 **Author:** Yashwinder Rajput (Truman State University, Kirksville, MO)  
@@ -10,12 +10,12 @@ SCUDEM is a mathematical modeling challenge for teams of up to three students. E
 
 ---
 
-## Overview
+### Overview
 
 The model examines how **communication distance**, **message detail**, and **information accuracy** (including inaccurate or deceptive calls) interact to determine total food harvested over time, alongside the balance between distance and accuracy.
 ---
 
-## Mathematical Model
+### Mathematical Model
 
 Let $F(t)$ represent unharvested food remaining (kg) and $H(t)$ represent cumulative food harvested (kg), with constant replenishment rate $r$ (kg/hour) and half-saturation constant $K$ (kg):
 
@@ -33,7 +33,7 @@ $$F(t) = F^* + (K + F^*) W_0\!\left(u_0 e^{u_0 - \frac{A - r}{K + F^*}t}\right),
 
 ---
 
-## Key Results
+### Key Results
 
 Using baseline parameters ($F_0 = 100\text{ kg}$, $h_{\max} = 10\text{ kg/hr}$, $K = 20\text{ kg}$, $r = 2\text{ kg/hr}$, $\alpha = 0.90$, $\beta = 0.80$, $d = 40\text{ m}$, $D_0 = 100\text{ m}$, $k_1 = 0.90$, $k_2 = 0.50$, over $12\text{ hours}$):
 
@@ -45,7 +45,7 @@ Numerical solutions via `scipy.integrate.solve_ivp` are cross-checked against th
 
 ---
 
-## Repository Contents
+### Repository Contents
 
 - `SCUDEM 26103 (1).pdf` — Presentation slides detailing assumptions, derivations, sensitivity analysis, limitations, and references.
 - `spider_monkey_foraging.py` — Python script implementing both the numerical ODE solver (`solve_ivp`) and the analytical Lambert $W$ verification, plus plotting routines.
@@ -56,7 +56,7 @@ Numerical solutions via `scipy.integrate.solve_ivp` are cross-checked against th
 
 ---
 
-## Running the Simulation
+### Running the Simulation
 
 Ensure Python is installed with `numpy`, `scipy`, and `matplotlib`, then execute:
 
