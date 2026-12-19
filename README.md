@@ -40,7 +40,7 @@ Numerical solutions via `scipy.integrate.solve_ivp` are cross-checked against th
 
 ### Repository Contents
 
-- **`Award and Judge's Comments/`** — Official competition results (`2026_SCUDEM_Problem_B_Results.pdf`), submission paper (`26103.pdf`), and judge's feedback (`26103_SCUDEM_XI_2026_Feedback.pdf`).
+- **`Award and Judge's Comments/`** — Official competition results (`2026_SCUDEM_Problem_B_Results.pdf`), certificate (`26103.pdf`), and judge's feedback (`26103_SCUDEM_XI_2026_Feedback.pdf`).
 - **`Model and Results/`** — Python simulation script (`spider_monkey_foraging.py`), numerical output summaries (`numerical_summary.txt`, `parameter_sensitivity.csv`, `scenarios.csv`), and generated figures.
 - **`figures/`** — Visualization charts for time dynamics, parameter sensitivity, and equilibrium analysis:
   - `figures/01_time_dynamics_and_ode.png` — Trajectories of $H(t)$ and $F(t)$, ODE derivatives, and the phase line for $dF/dt$.
